@@ -4,7 +4,18 @@
         <div class="row">
             <div class="col">
                 <p class="text-center display-3">Laboratório de FileSystem</p>
+
+                <hr>
+
+                <div class="d-flex gap-5">
+                    {{-- deixar acessivel o botal para varios tamanhos --}}
+                    <a href="{{ route('storage.local.create') }}" class="btn btn-lg btn-primary">Criar arquivo</a>
+
+                    <input type="file" class="btn btn-lg btn-warning" value="Upload arquivo">
+                </div>
+
             </div>
+
         </div>
     </div>
 
