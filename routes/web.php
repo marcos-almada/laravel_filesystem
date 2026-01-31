@@ -14,3 +14,7 @@ Route::get('/storage_local_read', [FileController::class, 'storageLocalRead'])->
 Route::get('/storage_local_read_multi', [FileController::class, 'storageLocalReadMulti'])->name('storage.local.read_multi');
 
 Route::get('/storage_local_check_file', [FileController::class, 'storageLocalCheckFile'])->name('storage.local.check_file');
+
+Route::get('/storage_local_store_json', [FileController::class, 'storeJSON'])->name('storage.local.store_json');
+
+Route::get('/storage_local_read_json', [FileController::class, 'readJSON'])->name('storage.local.read_json');

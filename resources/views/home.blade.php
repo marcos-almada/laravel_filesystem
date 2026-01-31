@@ -16,10 +16,21 @@
 
                 </div>
 
-                <div class="d-flex gap-3 flex-wrap justify-content-center">
+                <div class="d-flex gap-3 flex-wrap justify-content-center mt-5">
                     {{-- deixar acessivel o botal para varios tamanhos --}}
-                    <a href="{{ route('storage.local.check_file') }}" class="btn btn-lg btn-warning mt-3">Verificar arquivo</a>
+                    <a href="{{ route('storage.local.check_file') }}" class="btn btn-lg btn-warning">Verificar arquivo</a>
+                    <a href="{{ route('storage.local.store_json') }}" class="btn btn-lg btn-primary">Armazenar arquivo</a>
+                    <a href="{{ route('storage.local.read_json') }}" class="btn btn-lg btn-secondary">Ler arquivo JSON</a>
                 </div>
+
+
+                @if ('retorno')
+
+                    <script>
+                        alert("{{ session('retorno') }}");
+                    </script>
+
+                @endif
 
 
 

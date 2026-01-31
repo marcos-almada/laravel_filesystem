@@ -78,5 +78,46 @@ class FileController extends Controller
         }
     }
 
+    public function storeJSON() {
+        $data = [
+            [
+                'nome' => 'Joao',
+                'email' => 'joao.silva@example.com',
+                'idade' => 25,
+                'cidade' => 'Sao Paulo'
+            ],
+            [
+                'nome' => 'Maria',
+                'email' => 'maria.souza@example.com',
+                'idade' => 30,
+                'cidade' => 'Rio de Janeiro'
+            ],
+            [
+                'nome' => 'Pedro',
+                'email' => 'pedro.santos@example.com',
+                'idade' => 28,
+                'cidade' => 'Belo Horizonte'
+            ]
+        ];
+
+        Storage::put('users.json', json_encode($data));
+
+        return redirect()->route('home')->with('retorno', 'Arquivo JSON criado com sucesso!');
+    }
+
+    public function readJSON() {
+
+        $data = Storage::json('users.json');
+
+        foreach($data as $user) {
+            echo "Nome: " . $user['nome'] . "<br>";
+            echo "Email: " . $user['email'] . "<br>";
+            echo "Idade: " . $user['idade'] . "<br>";
+            echo "Cidade: " . $user['cidade'] . "<br>";
+            echo "<hr>";
+        }
+
+    }
+
 }
 
