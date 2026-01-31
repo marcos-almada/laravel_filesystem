@@ -35,5 +35,27 @@ class FileController extends Controller
         return redirect()->route('home');
     }
 
+    public function storageLocalRead() {
+
+        // $content = Storage::get('file1.txt');
+
+        $content = Storage::disk('public')->get('file2.txt');
+
+        return $content;
+    }
+
+    public function storageLocalReadMulti() {
+
+        // $files = Storage::files('');
+
+        $lines = Storage::get('file3.txt');
+
+        $lines = explode(PHP_EOL, $lines);
+
+        foreach($lines as $line) {
+            echo $line . "<br>";
+        }
+    }
+
 }
 

@@ -7,10 +7,13 @@
 
                 <hr>
 
-                <div class="d-flex gap-5">
+                <div class="d-flex gap-3 flex-wrap justify-content-center">
                     {{-- deixar acessivel o botal para varios tamanhos --}}
                     <a href="{{ route('storage.local.create') }}" class="btn btn-lg btn-primary">Criar arquivo</a>
                     <a href="{{ route('storage.local.append') }}" class="btn btn-lg btn-secondary">Adicionar conteúdo</a>
+                    <a href="{{ route('storage.local.read') }}" class="btn btn-lg btn-success">Ler conteúdo</a>
+                    <a href="{{ route('storage.local.read_multi') }}" class="btn btn-lg btn-info">Ler arquivos com múltiplas linhas</a>
+
                 </div>
 
 
