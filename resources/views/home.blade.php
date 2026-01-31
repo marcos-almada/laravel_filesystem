@@ -16,6 +16,11 @@
 
                 </div>
 
+                <div class="d-flex gap-3 flex-wrap justify-content-center">
+                    {{-- deixar acessivel o botal para varios tamanhos --}}
+                    <a href="{{ route('storage.local.check_file') }}" class="btn btn-lg btn-warning mt-3">Verificar arquivo</a>
+                </div>
+
 
 
             </div>

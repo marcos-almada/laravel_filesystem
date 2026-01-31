@@ -12,3 +12,5 @@ Route::get('/storage_local_append', [FileController::class, 'storageLocalAppend'
 Route::get('/storage_local_read', [FileController::class, 'storageLocalRead'])->name('storage.local.read');
 
 Route::get('/storage_local_read_multi', [FileController::class, 'storageLocalReadMulti'])->name('storage.local.read_multi');
+
+Route::get('/storage_local_check_file', [FileController::class, 'storageLocalCheckFile'])->name('storage.local.check_file');
