@@ -10,9 +10,10 @@
                 <div class="d-flex gap-5">
                     {{-- deixar acessivel o botal para varios tamanhos --}}
                     <a href="{{ route('storage.local.create') }}" class="btn btn-lg btn-primary">Criar arquivo</a>
-
-                    <input type="file" class="btn btn-lg btn-warning" value="Upload arquivo">
+                    <a href="{{ route('storage.local.append') }}" class="btn btn-lg btn-secondary">Adicionar conteúdo</a>
                 </div>
+
+
 
             </div>
 

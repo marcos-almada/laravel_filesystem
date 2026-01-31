@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\Routing\Route;
+use Illuminate\Support\Str;
 
 class FileController extends Controller
 {
@@ -22,6 +23,16 @@ class FileController extends Controller
         Storage::disk('public')->put('file2.txt', 'Conteudo do arquivo 2');
 
         return "Arquivo criado com sucesso!";
+    }
+
+    public function storageLocalAppend() {
+
+        // Storage::append('file3.txt', Str::random(100));
+
+        // Adicionar conteudo ao arquivo no storage/app/public - public disk publico
+        Storage::disk('public')->append('file4.txt', Str::random(100));
+
+        return redirect()->route('home');
     }
 
 }
