@@ -11,7 +11,9 @@ class FileController extends Controller
 {
     //
     public function index() {
-        return view('home');
+        return view('home')->with('files', $this->listFiles());
+
+
     }
 
     public function storageLocalCreate() {
@@ -122,22 +124,37 @@ class FileController extends Controller
     public function listFiles() {
 
         $files = Storage::disk('public')->files();
+        // pegar todos do storange /app
+        $files = Storage::allFiles();
 
-        foreach($files as $file) {
-            echo $file . "<br>";
-        }
+        // foreach($files as $file) {
+        //     echo $file . "<br>";
+        // }
+
+        return $files;
 
     }
 
-    public function deleteFile() {
+    public function deleteFile($filename) {
 
-        Storage::disk('public')->delete('file2.txt');
+        Storage::disk('public')->delete($filename);
 
         // delete all files in public disk
         // $files = Storage::disk('public')->files();
         // Storage::disk('public')->delete($files);
 
         return redirect()->route('home')->with('retorno', 'Arquivo deletado com sucesso!');
+    }
+
+    //folder operations
+    public function createFolder() {
+        Storage::disk('public')->makeDirectory('nova_pasta');
+        return redirect()->route('home')->with('retorno', 'Pasta criada com sucesso!');
+    }
+
+    public function deleteFolder() {
+        Storage::disk('public')->deleteDirectory('nova_pasta');
+        return redirect()->route('home')->with('retorno', 'Pasta deletada com sucesso!');
     }
 
 }

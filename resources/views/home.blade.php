@@ -24,9 +24,27 @@
                     <a href="{{ route('storage.local.list') }}" class="btn btn-lg btn-info">Listar arquivos</a>
                 </div>
 
-                <div class="d-flex gap-3 flex-wrap justify-content-center mt-5">
+                {{-- delete --}}
+                <div class="gap-3 flex-wrap justify-content-center mt-5 border p-3">
                     {{-- deixar acessivel o botal para varios tamanhos --}}
-                    <a href="{{ route('storage.local.delete') }}" class="btn btn-lg btn-danger">Deletar arquivo</a>
+                    DELETAR ARQUIVO<br>
+                    @foreach ($files as $file)
+                        <div class="row border mb-1">
+                            <div class="col d-flex justify-content-between align-items-center">
+                                <p >{{ $file }}</p>
+                                <a href="{{ route('storage.local.delete', ['filename' => basename($file)]) }}" class="btn btn-sm btn-danger">Deletar</a>
+                            </div>
+
+                        </div>
+
+                    @endforeach
+
+                </div>
+
+                <div class="gap-3 flex-wrap justify-content-center mt-5">
+                    {{-- deixar acessivel o botal para varios tamanhos --}}
+                    <a href="{{ route('storage.local.create_folder') }}" class="btn btn-lg btn-primary">Criar pasta</a>
+                    <a href="{{ route('storage.local.delete_folder') }}" class="btn btn-lg btn-secondary">Deletar pasta</a>
                 </div>
 
 
