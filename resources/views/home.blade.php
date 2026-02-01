@@ -12,7 +12,7 @@
                     <a href="{{ route('storage.local.create') }}" class="btn btn-lg btn-primary">Criar arquivo</a>
                     <a href="{{ route('storage.local.append') }}" class="btn btn-lg btn-secondary">Adicionar conteúdo</a>
                     <a href="{{ route('storage.local.read') }}" class="btn btn-lg btn-success">Ler conteúdo</a>
-                    <a href="{{ route('storage.local.read_multi') }}" class="btn btn-lg btn-info">Ler arquivos com múltiplas linhas</a>
+                    <a href="{{ route('storage.local.read_multi') }}" class="btn btn-lg btn-info">Ler arquivo com múltiplas linhas</a>
 
                 </div>
 
@@ -21,10 +21,11 @@
                     <a href="{{ route('storage.local.check_file') }}" class="btn btn-lg btn-warning">Verificar arquivo</a>
                     <a href="{{ route('storage.local.store_json') }}" class="btn btn-lg btn-primary">Armazenar arquivo</a>
                     <a href="{{ route('storage.local.read_json') }}" class="btn btn-lg btn-secondary">Ler arquivo JSON</a>
+                    <a href="{{ route('storage.local.list') }}" class="btn btn-lg btn-info">Listar arquivos</a>
                 </div>
 
 
-                @if ('retorno')
+                @if (session('retorno'))
 
                     <script>
                         alert("{{ session('retorno') }}");

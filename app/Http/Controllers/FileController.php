@@ -119,5 +119,15 @@ class FileController extends Controller
 
     }
 
+    public function listFiles() {
+
+        $files = Storage::disk('public')->files();
+
+        foreach($files as $file) {
+            echo $file . "<br>";
+        }
+
+    }
+
 }
 
