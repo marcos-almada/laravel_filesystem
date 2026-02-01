@@ -129,5 +129,16 @@ class FileController extends Controller
 
     }
 
+    public function deleteFile() {
+
+        Storage::disk('public')->delete('file2.txt');
+
+        // delete all files in public disk
+        // $files = Storage::disk('public')->files();
+        // Storage::disk('public')->delete($files);
+
+        return redirect()->route('home')->with('retorno', 'Arquivo deletado com sucesso!');
+    }
+
 }
 

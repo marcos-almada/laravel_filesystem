@@ -24,6 +24,11 @@
                     <a href="{{ route('storage.local.list') }}" class="btn btn-lg btn-info">Listar arquivos</a>
                 </div>
 
+                <div class="d-flex gap-3 flex-wrap justify-content-center mt-5">
+                    {{-- deixar acessivel o botal para varios tamanhos --}}
+                    <a href="{{ route('storage.local.delete') }}" class="btn btn-lg btn-danger">Deletar arquivo</a>
+                </div>
+
 
                 @if (session('retorno'))
 
