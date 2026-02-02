@@ -26,3 +26,7 @@ Route::get('/storage_local_delete/{filename}', [FileController::class, 'deleteFi
 //folder operations
 Route::get('/storage_local_create_folder', [FileController::class, 'createFolder'])->name('storage.local.create_folder');
 Route::get('/storage_local_delete_folder', [FileController::class, 'deleteFolder'])->name('storage.local.delete_folder');
+
+
+// metadata operations
+Route::get('/storage_local_list_files_metadata', [FileController::class, 'listFilesMetadata'])->name('storage.local.list_files_metadata');

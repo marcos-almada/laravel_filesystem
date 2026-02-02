@@ -157,5 +157,25 @@ class FileController extends Controller
         return redirect()->route('home')->with('retorno', 'Pasta deletada com sucesso!');
     }
 
+    // metadata operations
+    public function listFilesMetadata() {
+        $list_files = Storage::allFiles();
+
+        $files = [];
+
+        foreach($list_files as $file) {
+            $files[] = [
+                'name' => $file,
+                'size' => Storage::size($file),
+                'last_modified' => date('d/m/Y H:i:s', Storage::lastModified($file)),
+                'mime_type' => Storage::mimeType($file),
+            ];
+        }
+
+        return view('list-files-metadata')->with('files', $files);
+
+
+    }
+
 }
 

@@ -41,10 +41,11 @@
 
                 </div>
 
-                <div class="gap-3 flex-wrap justify-content-center mt-5">
+                <div class="gap-3 flex-wrap justify-content-center mt-5 p-5">
                     {{-- deixar acessivel o botal para varios tamanhos --}}
                     <a href="{{ route('storage.local.create_folder') }}" class="btn btn-lg btn-primary">Criar pasta</a>
                     <a href="{{ route('storage.local.delete_folder') }}" class="btn btn-lg btn-secondary">Deletar pasta</a>
+                    <a href="{{ route('storage.local.list_files_metadata') }}" class="btn btn-lg btn-info">Listar metadados</a>
                 </div>
 
 
