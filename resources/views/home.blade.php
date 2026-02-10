@@ -48,6 +48,21 @@
                     <a href="{{ route('storage.local.list_files_metadata') }}" class="btn btn-lg btn-info">Listar metadados</a>
                 </div>
 
+                <div class="text-center gap-3 flex-wrap justify-content-center mt-5 border p-3 mb-5">
+                    {{-- deixar acessivel o botal para varios tamanhos --}}
+                    <strong>Download Arquivos</strong><br>
+                    @foreach ($files as $file)
+                        <div class="row border mb-1">
+                            <div class="col d-flex justify-content-between align-items-center">
+                                <p >{{ $file }}</p>
+                                <a href="{{ route('storage.local.list_for_download', ['filename' => basename($file)]) }}" class="btn btn-sm btn-primary">Baixar</a>
+                            </div>
+
+                        </div>
+
+                    @endforeach
+
+                </div>
 
                 @if (session('retorno'))
 

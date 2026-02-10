@@ -125,7 +125,7 @@ class FileController extends Controller
 
         $files = Storage::disk('public')->files();
         // pegar todos do storange /app
-        $files = Storage::allFiles();
+        // $files = Storage::allFiles('');
 
         // foreach($files as $file) {
         //     echo $file . "<br>";
@@ -175,6 +175,23 @@ class FileController extends Controller
         return view('list-files-metadata')->with('files', $files);
 
 
+    }
+
+    public function listFilesForDownload() {
+        $list_files = Storage::disk('public')->files();
+        // $list_files = Storage::allFiles();
+
+        $files = [];
+
+        foreach($list_files as $file) {
+            $files[] = [
+                'name' => $file,
+                'size' => Storage::disk('public')->size($file),
+                'file_url' => basename($file),
+            ];
+        }
+
+        return view('list-files-download')->with('files', $files);
     }
 
 }
