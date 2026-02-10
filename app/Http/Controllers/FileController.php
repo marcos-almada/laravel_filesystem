@@ -194,5 +194,20 @@ class FileController extends Controller
         return view('list-files-download')->with('files', $files);
     }
 
+    public function uploadFile(Request $request) {
+        $request->validate([
+            'file' => 'required|file|max:2048',
+        ]);
+
+        // solução para salvar o arquivo na pasta storange/app/uploads
+
+        $file = $request->file('file');
+        $filename = time() . '_' . $file->getClientOriginalName();
+
+        $file->storeAs('uploads', $filename);
+
+        return redirect()->route('home')->with('retorno', 'Arquivo enviado com sucesso!');
+    }
+
 }
 

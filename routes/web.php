@@ -37,3 +37,6 @@ Route::get('/storage_local_list_for_download', [FileController::class, 'listFile
 Route::get('/storage_local_download/{file}', function($file) {
     return response()->download(storage_path('app/public/' . $file));
 })->name('storage.local.download');
+
+// upload file
+Route::post('/storage_local_upload', [FileController::class, 'uploadFile'])->name('storage.local.upload');
