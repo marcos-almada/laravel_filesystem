@@ -64,12 +64,16 @@
 
                 </div>
 
-                <div class="gap-3 flex-wrap justify-content-center mt-5 border p-3">
+                <div class="gap-3 flex-wrap justify-content-center mt-5 border p-3 mb-5">
                     {{-- deixar acessivel o botal para varios tamanhos --}}
                     <h3 class="text-center">Upload de Arquivo</h3>
                     <form action="{{ route('storage.local.upload') }}" method="POST" enctype="multipart/form-data" class="d-flex flex-column gap-3 align-items-center">
                         @csrf
-                        <input type="file" name="file" class="form-control w-50">
+                        <input type="file" name="file" id="file" class="form-control w-50">
+                        @error('file')
+                            <div class="text-danger">{{ $message }}</div>
+                        @enderror
+
                         <button type="submit" class="btn btn-lg btn-primary">Enviar</button>
                     </form>
 

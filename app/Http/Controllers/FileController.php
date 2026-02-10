@@ -196,7 +196,13 @@ class FileController extends Controller
 
     public function uploadFile(Request $request) {
         $request->validate([
-            'file' => 'required|file|max:2048',
+            'file' => 'required|file|mimes:png,jpg,pdf|max:2048',
+        ],
+        [
+            'file.required' => 'O arquivo é obrigatório.',
+            'file.file' => 'O campo deve ser um arquivo.',
+            'file.mimes' => 'O arquivo deve ser do tipo: png, jpg, pdf.',
+            'file.max' => 'O arquivo não pode ser maior que 2MB.',
         ]);
 
         // solução para salvar o arquivo na pasta storange/app/uploads
